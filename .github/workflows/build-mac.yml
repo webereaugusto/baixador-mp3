@@ -1,0 +1,29 @@
+name: Compilar app para macOS
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "app_gui.py"
+      - ".github/workflows/build-mac.yml"
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar dependências
+        run: pip install "yt-dlp[default]" pyinstaller
+      - name: Compilar .app
+        run: >
+          pyinstaller --windowed --name "BaixadorMP3"
+          --collect-all yt_dlp app_gui.py
+      - name: Zipar o app
+        run: cd dist && zip -r ../BaixadorMP3-mac.zip BaixadorMP3.app
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BaixadorMP3-mac
+          path: BaixadorMP3-mac.zip
