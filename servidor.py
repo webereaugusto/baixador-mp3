@@ -79,8 +79,14 @@ def baixar(pedido: Pedido):
         "postprocessors": pos,
         "noplaylist": True,
         "quiet": True,
-        "extractor_args": {"youtube": {"player_client": ["mweb", "tv", "web_safari", "android_vr"]}},
+        "extractor_args": {"youtube": {"player_client": ["mweb", "tv"]}},
     }
+
+    cookies = os.environ.get("YT_COOKIES", "").strip()
+    if cookies:
+        arq = pasta / "cookies.txt"
+        arq.write_text(cookies)
+        opcoes["cookiefile"] = str(arq)
 
     try:
         with YoutubeDL(opcoes) as ydl:
