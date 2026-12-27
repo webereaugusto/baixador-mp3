@@ -134,7 +134,11 @@
           qualidade: $("qualidade").value || null,
         }),
       });
-      if (!resp.ok) throw new Error("O servidor respondeu " + resp.status);
+      if (!resp.ok) {
+        let detalhe = "";
+        try { detalhe = (await resp.json()).detail || ""; } catch (_) {}
+        throw new Error("O servidor respondeu " + resp.status + (detalhe ? ": " + detalhe : ""));
+      }
       const blob = await resp.blob();
       const nome = (resp.headers.get("Content-Disposition") || "")
         .match(/filename="?([^"]+)"?/)?.[1] || "video";
