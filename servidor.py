@@ -79,7 +79,7 @@ def baixar(pedido: Pedido):
         "postprocessors": pos,
         "noplaylist": True,
         "quiet": True,
-        "extractor_args": {"youtube": {"player_client": ["tv", "web_safari", "android_vr", "mweb"]}},
+        "extractor_args": {"youtube": {"player_client": ["mweb", "tv", "web_safari", "android_vr"]}},
     }
 
     try:
